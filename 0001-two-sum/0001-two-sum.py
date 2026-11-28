@@ -1,14 +1,13 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-        # Input: array of integers and one integer
-        # Outpout: array with two indices
-        # Process: calculate two integers in the array that sum to the target integer
+        num_map = {}
 
-        # Nested loop - we will check all elements by taking the first element and adding all other elements to it and compare to target, and loop through whole array until the results found.
+        for i, num in enumerate(nums):
+            complement = target - num
 
-        n = len(nums)
-
-        for i in range(n):
-            for j in range(i + 1, n):
-                if nums[i] + nums[j] == target:
-                    return i, j
+            if complement in num_map:
+                return [num_map[complement], i]
+            
+            num_map[num] = i
+        
+        return []
